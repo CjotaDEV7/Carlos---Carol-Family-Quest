@@ -269,16 +269,12 @@
         <div class="support-meter-track" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="100" id="support-meter-bar"><span class="support-meter-fill" id="support-meter-fill"></span></div>
         <p class="support-meter-note" id="support-meter-note"></p>
       </div>
-      <form class="support-contact" id="support-popup-form" novalidate>
-        <label for="support-popup-email">Deixe seu e-mail: vou entrar em contato para pedir sua foto e colocar você na próxima atualização do jogo!</label>
-        <input type="email" id="support-popup-email" name="email" placeholder="seu@email.com" autocomplete="email" inputmode="email" maxlength="120" required>
-        <p class="support-contact-error" id="support-popup-error" hidden>Digite um e-mail válido para eu poder falar com você.</p>
-        <div class="dialog-actions col">
-          <button type="submit" class="btn btn-accent" id="support-popup-pay"><svg><use href="#i-heart"/></svg><span>Apoiar</span></button>
-          <button type="button" class="btn" data-act="open">Conheça o projeto</button>
-          <button type="button" class="btn" data-act="close">Agora não</button>
-        </div>
-      </form>
+      <p class="support-photo-note">Depois de apoiar, mande sua foto para aparecer na próxima atualização do jogo: <a id="support-popup-mail" href="#">enviar minha foto por e-mail</a>.</p>
+      <div class="dialog-actions col">
+        <button type="button" class="btn btn-accent" id="support-popup-pay"><svg><use href="#i-heart"/></svg><span>Apoiar</span></button>
+        <button type="button" class="btn" data-act="open">Conheça o projeto</button>
+        <button type="button" class="btn" data-act="close">Agora não</button>
+      </div>
       <label class="support-hide"><input type="checkbox" id="support-popup-hide"> Não mostrar este aviso novamente</label>
     </div>
   </div>

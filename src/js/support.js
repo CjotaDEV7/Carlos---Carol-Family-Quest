@@ -12,11 +12,8 @@
  *  - POPUP_AMOUNT_BRL:  valor sugerido no aviso (R$). O valor cobrado é o do link de pagamento.
  *  - POPUP_PAYMENT_URL: link de pagamento do aviso (ex.: link do Mercado Pago de R$ 2,00). Vazio = PAYMENT_URL.
  *  - RAISED_USD:        quanto já foi arrecadado (US$), para a barra de progresso da meta. Atualize à mão.
- *  - CONTACT_ENDPOINT:  URL que recebe o e-mail do apoiador por POST JSON. Usa o FormSubmit (formsubmit.co),
- *                       que encaminha para o Gmail do desenvolvedor. Vazio = o e-mail fica só no aparelho.
- *                       1º envio: o FormSubmit manda um e-mail de ATIVAÇÃO; é preciso clicar em "Activate Form".
- *                       Depois, troque o e-mail na URL pelo código aleatório que o FormSubmit enviar (evita spam).
- *  - AUTORESPONSE:      resposta automática que o apoiador recebe (agradecimento + pedido da foto).
+ *  - CONTACT_EMAIL:     e-mail para o apoiador mandar a foto. O botão abre o aplicativo de e-mail da própria
+ *                       pessoa: o jogo não envia nada e não usa serviço de formulário.
  */
 (function (CPD) {
   'use strict';
@@ -33,63 +30,26 @@
     // vazio: o aviso usa o mesmo link de PAYMENT_URL
     POPUP_PAYMENT_URL: '',
     RAISED_USD: 0,
-    CONTACT_ENDPOINT: 'https://formsubmit.co/ajax/carlosfaustino.pro@gmail.com',
     CONTACT_EMAIL: 'carlosfaustino.pro@gmail.com',
     DEV_NAME: 'CjotaDev7',
   };
-
-  CONFIG.AUTORESPONSE = [
-    'Olá! Muito obrigado por apoiar o Carlos & Carol Family Quest! ♥',
-    '',
-    `Cada contribuição me aproxima da meta de US$ ${CONFIG.GOAL_USD} para publicar o jogo na Google Play Store, e o seu apoio faz parte disso.`,
-    '',
-    'Como agradecimento, quero colocar você dentro do jogo! Para isso, me envie:',
-    '1. Uma foto sua (ou de quem você quer ver no jogo, pode ser o seu pet!), com o rosto bem visível e boa iluminação;',
-    '2. O nome que deve aparecer no jogo.',
-    '',
-    `É só responder este e-mail ou escrever para ${CONFIG.CONTACT_EMAIL}. Sua imagem vira um personagem e entra na próxima atualização do jogo.`,
-    '',
-    'Se o pagamento não chegou a ser concluído, tudo bem! Você pode apoiar quando quiser pelo botão "Apoie o projeto" no menu do jogo.',
-    '',
-    'Um grande abraço,',
-    `${CONFIG.DEV_NAME} · Carlos & Carol Family Quest`,
-    'https://cjotadev7.github.io/Carlos---Carol-Family-Quest/',
-  ].join('\n');
 
   const { $, el, icon } = CPD.ui;
   const local = CPD.storage.local;
   const KEY = 'support.v1';
 
-  const state = Object.assign({ hidePopup: false, wins: 0, pending: false, shownOnce: false, email: '' }, local.get(KEY, {}));
-  function save() { local.set(KEY, { hidePopup: state.hidePopup, wins: state.wins, pending: state.pending, email: state.email }); }
+  const state = Object.assign({ hidePopup: false, wins: 0, pending: false, shownOnce: false }, local.get(KEY, {}));
+  // Versões antigas guardavam o e-mail do apoiador no aparelho: ele deixa de ser guardado.
+  const forgetEmail = () => { if ('email' in state) { delete state.email; save(); } };
+  function save() { local.set(KEY, { hidePopup: state.hidePopup, wins: state.wins, pending: state.pending }); }
 
   const money = (v, cur) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: cur, minimumFractionDigits: 2 }).format(v);
   const isUrl = (u) => /^https:\/\/\S+$/i.test(u || '');
   const hasPayment = () => isUrl(CONFIG.PAYMENT_URL);
   const popupPaymentUrl = () => (isUrl(CONFIG.POPUP_PAYMENT_URL) ? CONFIG.POPUP_PAYMENT_URL : CONFIG.PAYMENT_URL);
-  const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
-  /** Guarda o e-mail do apoiador e, se houver CONTACT_ENDPOINT, envia em segundo plano. */
-  function submitContact(email, origin) {
-    state.email = email; save();
-    if (!isUrl(CONFIG.CONTACT_ENDPOINT)) return;
-    try {
-      fetch(CONFIG.CONTACT_ENDPOINT, {
-        method: 'POST', keepalive: true,
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          email,
-          origem: origin === 'aviso' ? `Aviso do jogo (apoio de ${money(CONFIG.POPUP_AMOUNT_BRL, 'BRL')})` : 'Página "Apoie o projeto"',
-          data: new Date().toLocaleString('pt-BR'),
-          mensagem: 'Apoiador clicou em apoiar e foi para o pagamento. Confira no Mercado Pago se o pagamento foi concluído e peça a foto para a próxima atualização.',
-          _subject: 'Family Quest: novo apoiador (pedir foto para a próxima atualização)',
-          _template: 'table',
-          _captcha: 'false',
-          _autoresponse: CONFIG.AUTORESPONSE,
-        }),
-      }).catch(() => {});
-    } catch (e) { /* sem rede: o e-mail continua salvo no aparelho */ }
-  }
+  /** Abre o aplicativo de e-mail da pessoa com o assunto pronto; é ela quem envia. */
+  const photoMailLink = () => `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent('Family Quest: minha foto de apoiador')}&body=${encodeURIComponent('Oi! Apoiei o jogo. Segue minha foto em anexo.\n\nNome que deve aparecer no jogo: ')}`;
 
   /* ---------- Página ---------- */
   function renderPage() {
@@ -116,25 +76,14 @@
       CONFIG.USD_BRL > 0 ? el('p', { class: 'support-brl' }, `≈ ${money(CONFIG.GOAL_USD * CONFIG.USD_BRL, 'BRL')}`) : null,
       el('p', { class: 'support-fine' }, 'O valor final pode variar conforme o câmbio e os encargos.'));
 
-    const payBtn = el('button', { class: 'btn btn-accent btn-xl support-pay', id: 'support-pay', type: 'submit' }, icon('heart'), hasPayment() ? 'Quero apoiar o projeto' : 'Link de apoio em breve');
+    const payBtn = el('button', { class: 'btn btn-accent btn-xl support-pay', id: 'support-pay', type: 'button', onclick: () => openPayment() }, icon('heart'), hasPayment() ? 'Quero apoiar o projeto' : 'Link de apoio em breve');
     payBtn.disabled = !hasPayment();
-    const email = el('input', { type: 'email', id: 'support-email', placeholder: 'seu@email.com', autocomplete: 'email', inputmode: 'email', maxlength: '120' });
-    email.value = state.email || '';
-    const err = el('p', { class: 'support-contact-error' }, 'Digite um e-mail válido para eu poder falar com você.');
-    err.hidden = true;
-    const form = el('form', { class: 'support-contact', novalidate: 'novalidate' },
-      el('label', { for: 'support-email' }, 'Seu e-mail para eu entrar em contato e pedir sua foto para a próxima atualização do jogo:'),
-      email, err, el('div', { class: 'dialog-actions col' }, payBtn));
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const v = email.value.trim();
-      if (!validEmail(v)) { err.hidden = false; email.setAttribute('aria-invalid', 'true'); email.focus(); return; }
-      err.hidden = true; email.removeAttribute('aria-invalid');
-      openPayment();
-      submitContact(v, 'pagina');
-    });
+    const photoNote = el('p', { class: 'support-photo-note' },
+      'Depois de apoiar, mande sua foto para aparecer na próxima atualização: ',
+      el('a', { href: photoMailLink() }, 'enviar minha foto por e-mail'), '.');
     const pay = el('div', { class: 'card support-pay-card' },
-      form,
+      payBtn,
+      photoNote,
       el('p', { class: 'hint-text center' }, 'Contribua com qualquer quantia. Todo apoio é voluntário e recebido com gratidão.'),
       el('p', { class: 'support-reward' }, icon('star'), ' Quem apoia ganha uma surpresa: sua imagem no próximo jogo!'));
 
@@ -208,9 +157,7 @@
     $('#support-meter-note').textContent = `${money(CONFIG.RAISED_USD, 'USD')} de ${money(CONFIG.GOAL_USD, 'USD')} (${pct}%) · cada ${amount} aproxima o jogo da Play Store!`;
     $('#support-popup-pay span').textContent = `Apoiar com ${amount}`;
     $('#support-popup-pay').disabled = !isUrl(popupPaymentUrl());
-    $('#support-popup-email').value = state.email || '';
-    $('#support-popup-email').removeAttribute('aria-invalid');
-    $('#support-popup-error').hidden = true;
+    $('#support-popup-mail').href = photoMailLink();
     $('#support-popup-hide').checked = false;
     CPD.ui.openOverlay('ov-support');
     state.pending = false; state.shownOnce = true; save();
@@ -246,26 +193,14 @@
       CPD.audio.play('click');
       closePopup(b.dataset.act === 'open');
     });
-    $('#support-popup-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = $('#support-popup-email');
-      const v = input.value.trim();
-      if (!validEmail(v)) {
-        $('#support-popup-error').hidden = false;
-        input.setAttribute('aria-invalid', 'true');
-        input.focus();
-        CPD.audio.play('error');
-        return;
-      }
-      // abre o pagamento ainda dentro do clique (evita bloqueio de pop-up) e depois envia o contato
+    $('#support-popup-pay').addEventListener('click', () => {
       if (!openPayment(popupPaymentUrl())) return;
-      submitContact(v, 'aviso');
-      CPD.ui.toast('Obrigado! Vou entrar em contato pelo seu e-mail. ♥', 'ok');
+      CPD.ui.toast('Obrigado pelo apoio! ♥', 'ok');
       closePopup(false);
     });
   }
 
-  function init() { bind(); }
+  function init() { forgetEmail(); bind(); }
 
   CPD.support = { CONFIG, init, renderPage, openPopup, closePopup, maybePopup, noteWin, pending, openPayment };
 })(window.CPD = window.CPD || {});
