@@ -15,6 +15,20 @@
   .how-line { display: none; }
 }
 
+/* Celular e tablet em pé: faixa compacta de personagens acima do tabuleiro (cor de cada região → personagem) */
+@media (max-width: 899px) {
+  .game-main { flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; }
+  .cast-panel { display: block; order: -1; width: 100%; max-width: 600px; }
+  .cast-panel h4, .cast-panel .cast-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cast-panel ul { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .cast-panel li { gap: 0; }
+  .cast-face { width: 34px; height: 34px; border-radius: 10px; }
+}
+@media (max-width: 380px) {
+  .cast-face { width: 30px; height: 30px; border-radius: 9px; }
+  .cast-panel ul { gap: 4px; }
+}
+
 /* Tablets e computadores */
 @media (min-width: 900px) {
   .cast-panel {
@@ -44,7 +58,11 @@
 .compact-land .how-line { grid-column: 2; grid-row: 1; text-align: left; display: block; }
 .compact-land .game-actions { width: 100%; grid-column: 2; grid-row: 2; }
 .compact-land .game-msg { grid-column: 2; grid-row: 3; text-align: left; }
-.compact-land .cast-panel { display: none; }
+.compact-land .game-main { flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; }
+.compact-land .cast-panel { display: block; width: auto; max-width: none; padding: 0; background: none; border: 0; max-height: none; overflow: visible; order: -1; }
+.compact-land .cast-panel h4, .compact-land .cast-panel .cast-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.compact-land .cast-panel ul { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.compact-land .cast-face { width: 30px; height: 30px; border-radius: 9px; }
 
 /* Telas baixas (celular deitado): arte à esquerda, botões à direita */
 @media (max-height: 520px) and (orientation: landscape) {

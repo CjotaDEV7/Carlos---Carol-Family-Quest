@@ -164,6 +164,15 @@
     });
   }
 
+  /** Altura da faixa de personagens quando ela fica acima do tabuleiro (celular); 0 no painel lateral. */
+  function castStripHeight() {
+    const panel = $('#cast-panel');
+    if (!panel || getComputedStyle(panel).display === 'none') return 0;
+    const cs = getComputedStyle($('.game-main'));
+    if (cs.flexDirection !== 'column') return 0;
+    return panel.offsetHeight + (parseFloat(cs.rowGap) || 0);
+  }
+
   /** Maior casa que cabe na tela; o tabuleiro é sempre quadrado (N·c). */
   function fitBoard() { fitOnce(); fitOnce(); }
   function fitOnce() {
@@ -179,10 +188,10 @@
       const side = Math.min(320, Math.max(220, window.innerWidth * 0.36));
       document.documentElement.style.setProperty('--side-w', side + 'px');
       w = window.innerWidth - side - 3 * 16;
-      h = window.innerHeight - chrome - 24;
+      h = window.innerHeight - chrome - castStripHeight() - 24;
     } else {
       w = Math.min($('.board-area').clientWidth || window.innerWidth, 560);
-      h = Math.min(window.innerHeight - chrome - $('.game-actions').offsetHeight - $('#how-line').offsetHeight - $('#game-msg').offsetHeight - 52, 560);
+      h = Math.min(window.innerHeight - chrome - castStripHeight() - $('.game-actions').offsetHeight - $('#how-line').offsetHeight - $('#game-msg').offsetHeight - 52, 560);
     }
     const c = Math.max(26, Math.floor(Math.min(w, h) / N));
     $('#board').style.setProperty('--c', c + 'px');
@@ -252,7 +261,8 @@
       const face = el('span', { class: 'cast-face', '--rc': `var(--region-${k})` });
       face.style.setProperty('--rc', `var(--region-${k})`);
       face.appendChild((isFound && charEl(id)) || el('span', { class: 'cast-q' }, isFound ? '✓' : '?'));
-      ul.appendChild(el('li', { class: isFound ? 'is-found' : '' }, face, el('span', null, isFound ? nameOf(id) : 'Escondido')));
+      const label = isFound ? nameOf(id) : 'Escondido';
+      ul.appendChild(el('li', { class: isFound ? 'is-found' : '', title: label }, face, el('span', { class: 'cast-name' }, label)));
     });
     panel.appendChild(ul);
   }
