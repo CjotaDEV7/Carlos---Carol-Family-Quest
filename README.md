@@ -32,7 +32,8 @@ O tabuleiro N×N tem N regiões coloridas. A regra:
 - **Marcação automática (fases 1–9):** casas descartadas por um personagem já revelado ganham um pontinho suave e tentar revelar numa delas não custa vida. A partir da fase 10 os pontinhos somem e você marca tudo.
 - **Teclado:** setas movem, `X`/Espaço marca, `Enter` revela, `Z` desfaz, `Esc` pausa.
 - **Sorteio:** a cada partida, os personagens são sorteados entre as regiões. No 9×9 aparecem 9 dos 11, sem repetição.
-- **Personagens já revelados:** toda partida começa com pelo menos **1 personagem revelado**, que serve de ponto de partida (a fase 1 começa com 2, para o tutorial).
+- **Ponto de partida:** todo tabuleiro tem pelo menos **uma região de 1 casa só**. O personagem dela está obrigatoriamente ali, e é por onde o jogador começa a deduzir.
+- **Personagens já revelados:** só nas fases 1 a 3 alguns aparecem desde o início, para ajudar. Da fase 4 em diante, todos começam escondidos.
 - **Faixa de personagens:** em todas as fases, a cor de cada região aparece ao lado do tabuleiro (computador) ou numa faixa acima dele (celular), com `?` até o personagem daquela cor ser descoberto.
 - **Transição de fase:** cada fase começa com um quadro em branco. As casas se encaixam em onda diagonal, com um "toc" suave que sobe de tom, e um acorde leve no fim. O cronômetro só começa quando o tabuleiro fica pronto. Com "Reduzir movimento" ligado, as casas só aparecem esmaecendo; com as animações desligadas, o tabuleiro aparece na hora.
 - **Coleção:** a tela **Personagens** mostra quem você já encontrou.
@@ -42,7 +43,7 @@ O tabuleiro N×N tem N regiões coloridas. A regra:
 
 | Níveis | Tabuleiro | Característica |
 |---|---|---|
-| 1–5 Introdução | 5×5 | Tutorial; a fase 1 começa com 2 personagens revelados |
+| 1–5 Introdução | 5×5 | Tutorial; personagens já revelados nas fases 1–3 |
 | 6–15 Intermediário | 6×6 e 7×7 | Exige notar regiões confinadas a uma linha ou coluna |
 | 16–20 Avançado | 8×8 | Técnicas de eliminação mais longas |
 | 21–25 Especial | 9×9 | *Às Cegas* (sem marcação automática), *Sem Rascunho* (sem ✕), *Luz Apagada* (sem destaque de linha e coluna), *Para Sempre* |

@@ -77,8 +77,10 @@
   }
 
   /* ---------- 2. Regiões contíguas ---------- */
-  function growRegions(n, cols, rng) {
+  /** single: índice de uma região que fica com 1 casa só (ponto de partida), ou -1. */
+  function growRegions(n, cols, rng, single) {
     const g = geometry(n);
+    const lone = single == null ? -1 : single;
     const reg = new Int8Array(g.cells).fill(-1);
     // pesos diferentes por região → regiões de tamanhos variados (pequenas são boas pistas)
     const weight = Array.from({ length: n }, () => 0.25 + rng() * 1.75);
@@ -90,6 +92,7 @@
         if (reg[i] >= 0) continue;
         for (const j of g.neighbors4[i]) if (reg[j] >= 0) frontier[reg[j]].push(i);
       }
+      if (lone >= 0) frontier[lone] = [];
       let total = 0;
       for (let k = 0; k < n; k++) if (frontier[k].length) total += weight[k];
       let pick = rng() * total, k = 0;
@@ -146,7 +149,8 @@
    * não aumenta, até sobrar uma só. As células da solução nunca mudam de região,
    * então a solução original continua válida o tempo todo.
    */
-  function repairUnique(n, reg, solution, rng, deadline) {
+  function repairUnique(n, reg, solution, rng, deadline, keep) {
+    const lone = keep == null ? -1 : keep;
     const g = geometry(n);
     const fixed = new Set(solution);
     const CAP = 40;
@@ -159,6 +163,7 @@
       const others = g.neighbors4[i].filter((j) => reg[j] !== reg[i]);
       if (!others.length) continue;
       const k = reg[others[Math.floor(rng() * others.length)]];
+      if (k === lone) continue; // a região de 1 casa nunca cresce
       const from = reg[i];
       if (!staysConnected(n, reg, from, i)) continue;
       reg[i] = k;
@@ -297,14 +302,17 @@
     let best = null;
     for (let attempt = 0; ; attempt++) {
       const cols = randomPlacement(n, rng);
-      const reg = growRegions(n, cols, rng);
+      // ponto de partida: uma região sorteada fica com 1 casa só
+      const single = Math.floor(rng() * n);
+      const reg = growRegions(n, cols, rng, single);
       const solution = cols.map((c, r) => r * n + c);
-      if (!repairUnique(n, reg, solution, rng, t0 + budget * 2) || countSolutions(n, reg, 2) !== 1) {
+      if (!repairUnique(n, reg, solution, rng, t0 + budget * 2, single) || countSolutions(n, reg, 2) !== 1) {
         if (now() - t0 > budget && best) break;
         continue;
       }
       // pistas iniciais: personagens já revelados (fases introdutórias)
-      const givens = shuffle(solution.slice(), rng).slice(0, nGivens).sort((a, b) => a - b);
+      // (nunca a casa da região de 1 casa só: ela é o ponto de partida do jogador)
+      const givens = shuffle(solution.filter((i) => reg[i] !== single), rng).slice(0, nGivens).sort((a, b) => a - b);
       const rating = logicalSolve(n, reg, givens, maxTier);
       if (!rating.solved) { if (now() - t0 > budget && best) break; continue; }
       const cand = { n, reg: Array.from(reg), solution, givens, tier: rating.tier, seed };
