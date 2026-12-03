@@ -27,6 +27,7 @@
     { id: 'vovo-maria-helena', name: 'Vovó Maria Helena', kind: 'person' },
     { id: 'akira', name: 'Akira', kind: 'dog' },
     { id: 'pix', name: 'Pix', kind: 'dog' },
+    { id: 'albert', name: 'Albert', kind: 'person' },
   ];
   const EXPRESSIONS = ['normal', 'happy'];
   const BASE = 'src/assets/characters/';
@@ -76,7 +77,7 @@
   /**
    * Sorteia o elenco para um tabuleiro com `size` regiões.
    * Retorna um array de ids distintos: posição k = personagem da região k.
-   * (São 14 personagens e o maior tabuleiro é 9×9: ninguém se repete, e a
+   * (São 15 personagens e o maior tabuleiro é 9×9: ninguém se repete, e a
    * cada partida um grupo diferente aparece.)
    */
   function assignCast(size, rng) {

@@ -1,6 +1,6 @@
 # Carlos & Carol Family Quest 🐾
 
-Um quebra-cabeça de lógica tranquilo: cada **região colorida** esconde um personagem. Os personagens são **Carol, Sol, Mezzo, Jade, Celso R., Rose, Cjota, Bethânia, Sandro, Carlos Pai, Darlenes, Vovó Maria Helena, Akira e Pix**.
+Um quebra-cabeça de lógica tranquilo: cada **região colorida** esconde um personagem. Os personagens são **Carol, Sol, Mezzo, Jade, Celso R., Rose, Cjota, Bethânia, Sandro, Carlos Pai, Darlenes, Vovó Maria Helena, Akira, Pix e Albert**.
 
 O jogo roda inteiro no navegador, sem servidor e sem login. Depois do primeiro carregamento, imagens, código e músicas ficam guardados em cache.
 
@@ -31,7 +31,7 @@ O tabuleiro N×N tem N regiões coloridas. A regra:
 
 - **Marcação automática (fases 1–9):** casas descartadas por um personagem já revelado ganham um pontinho suave e tentar revelar numa delas não custa vida. A partir da fase 10 os pontinhos somem e você marca tudo.
 - **Teclado:** setas movem, `X`/Espaço marca, `Enter` revela, `Z` desfaz, `Esc` pausa.
-- **Sorteio:** a cada partida, os personagens são sorteados entre as regiões. No 9×9 aparecem 9 dos 14, sem repetição.
+- **Sorteio:** a cada partida, os personagens são sorteados entre as regiões. No 9×9 aparecem 9 dos 15, sem repetição.
 - **Ponto de partida:** todo tabuleiro tem pelo menos **uma região de 1 casa só**. O personagem dela está obrigatoriamente ali, e é por onde o jogador começa a deduzir.
 - **Personagens já revelados:** só nas fases 1 a 3 alguns aparecem desde o início, para ajudar. Da fase 4 em diante, todos começam escondidos.
 - **Faixa de personagens:** em todas as fases, a cor de cada região aparece ao lado do tabuleiro (computador) ou numa faixa acima dele (celular), com `?` até o personagem daquela cor ser descoberto.
@@ -86,7 +86,7 @@ src/assets/characters/<id>/normal.webp   ← expressão normal
 src/assets/characters/<id>/happy.webp    ← expressão de alegria
 ```
 
-`<id>` é um destes: `carol`, `sol`, `mezzo`, `jade`, `celso`, `rose`, `cjota`, `mamae`, `dr-sandro`, `carlos-pai`, `darlene`, `vovo-maria-helena`, `akira`, `pix`.
+`<id>` é um destes: `carol`, `sol`, `mezzo`, `jade`, `celso`, `rose`, `cjota`, `mamae`, `dr-sandro`, `carlos-pai`, `darlene`, `vovo-maria-helena`, `akira`, `pix`, `albert`.
 
 As imagens originais do Gemini vinham com as duas expressões no mesmo arquivo e o "xadrez de transparência" desenhado como pixels. Elas foram processadas fora do jogo:
 
