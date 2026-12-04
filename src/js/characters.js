@@ -25,8 +25,9 @@
     { id: 'carlos-pai', name: 'Carlos Pai', kind: 'person' },
     { id: 'darlene', name: 'Darlenes', kind: 'person' },
     { id: 'vovo-maria-helena', name: 'Vovó Maria Helena', kind: 'person' },
-    { id: 'akira', name: 'Akira', kind: 'dog' },
-    { id: 'pix', name: 'Pix', kind: 'dog' },
+    // ids e nomes destes dois são invertidos de propósito: o id é só a pasta das imagens
+    { id: 'akira', name: 'Pix', kind: 'dog' },
+    { id: 'pix', name: 'Akira', kind: 'dog' },
     { id: 'albert', name: 'Albert', kind: 'person' },
   ];
   const EXPRESSIONS = ['normal', 'happy'];

@@ -86,7 +86,7 @@ src/assets/characters/<id>/normal.webp   ← expressão normal
 src/assets/characters/<id>/happy.webp    ← expressão de alegria
 ```
 
-`<id>` é um destes: `carol`, `sol`, `mezzo`, `jade`, `celso`, `rose`, `cjota`, `mamae`, `dr-sandro`, `carlos-pai`, `darlene`, `vovo-maria-helena`, `akira`, `pix`, `albert`.
+`<id>` é um destes: `carol`, `sol`, `mezzo`, `jade`, `celso`, `rose`, `cjota`, `mamae`, `dr-sandro`, `carlos-pai`, `darlene`, `vovo-maria-helena`, `akira`, `pix`, `albert`. Atenção: a pasta `akira` tem as imagens do personagem **Pix**, e a pasta `pix`, as do personagem **Akira**.
 
 As imagens originais do Gemini vinham com as duas expressões no mesmo arquivo e o "xadrez de transparência" desenhado como pixels. Elas foram processadas fora do jogo:
 
