@@ -1,6 +1,6 @@
 # Carlos & Carol Family Quest 🐾
 
-Um quebra-cabeça de lógica tranquilo: cada **região colorida** esconde um personagem. Os personagens são **Carol, Sol, Mezzo, Jade, Celso R., Rose, Cjota, Bethânia, Sandro, Carlos Pai, Darlenes, Vovó Maria Helena, Akira, Pix e Albert**.
+Um quebra-cabeça de lógica tranquilo: cada **região colorida** esconde um personagem. Os personagens são **Carol, Sol, Mezzo, Jade, Celso R., Rose, Cjota, Bethânia, Sandro, Carlos Pai, Darlenes, Vovó Maria Helena, Akira, Pix, Albert e Ágata**.
 
 O jogo roda inteiro no navegador, sem servidor e sem login. Depois do primeiro carregamento, imagens, código e músicas ficam guardados em cache.
 
@@ -86,13 +86,15 @@ src/assets/characters/<id>/normal.webp   ← expressão normal
 src/assets/characters/<id>/happy.webp    ← expressão de alegria
 ```
 
-`<id>` é um destes: `carol`, `sol`, `mezzo`, `jade`, `celso`, `rose`, `cjota`, `mamae`, `dr-sandro`, `carlos-pai`, `darlene`, `vovo-maria-helena`, `akira`, `pix`, `albert`. Atenção: a pasta `akira` tem as imagens do personagem **Pix**, e a pasta `pix`, as do personagem **Akira**.
+`<id>` é um destes: `carol`, `sol`, `mezzo`, `jade`, `celso`, `rose`, `cjota`, `mamae`, `dr-sandro`, `carlos-pai`, `darlene`, `vovo-maria-helena`, `akira`, `pix`, `albert`, `agata`. Atenção: a pasta `akira` tem as imagens do personagem **Pix**, e a pasta `pix`, as do personagem **Akira**.
 
 As imagens originais do Gemini vinham com as duas expressões no mesmo arquivo e o "xadrez de transparência" desenhado como pixels. Elas foram processadas fora do jogo:
 
 1. Cada expressão foi recortada e o fundo removido com um modelo de segmentação (ISNet) local.
 2. A névoa e as legendas foram limpas.
-3. Cada imagem foi centralizada no quadro (figura inteira no meio, nos dois eixos), na mesma escala para as duas expressões de cada personagem, em WebP 512×512.
+3. Cada imagem foi enquadrada para preencher o quadrado da casa: topo da cabeça a 4% da borda de cima, o corpo encostando na borda de baixo e o rosto no centro horizontal. Cada expressão é enquadrada pela própria imagem, com a mesma regra, em WebP 512×512 com fundo transparente.
+
+Os retratos mais novos (Albert, Ágata e a versão atual da Vovó Maria Helena) vieram com fundo liso, que foi removido por preenchimento a partir das bordas. As fotos-fonte ficam fora do repositório, em `Downloads/IMAGENS GERADAS POR I.A/fontes-family-quest/`.
 
 
 > **Trocou uma imagem?** Aumente `VERSION` em `sw.js` (por exemplo, `v3.0.0` → `v3.0.1`) para os navegadores baixarem a nova.
