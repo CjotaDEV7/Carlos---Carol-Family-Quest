@@ -7,7 +7,7 @@
  *
  * Para publicar arquivos novos ou alterados, aumente VERSION: o cache antigo é apagado.
  */
-const VERSION = 'v3.20.0';
+const VERSION = 'v3.20.1';
 const SHELL_CACHE = 'cpd-shell-' + VERSION;
 const AUDIO_CACHE = 'cpd-audio-v2';
 
@@ -30,9 +30,12 @@ CHARACTERS.forEach((id) => ['normal', 'happy'].forEach((e) => IMAGES.push(`src/a
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    await cache.addAll(CORE);
+    // cache: 'reload' busca direto do servidor: sem isso, o navegador pode entregar
+    // a cópia antiga que guardou (até 10 min no GitHub Pages) e ela ficaria presa nesta versão
+    const fresh = (u) => new Request(u, { cache: 'reload' });
+    await cache.addAll(CORE.map(fresh));
     // imagens podem ainda não existir: cada uma é opcional
-    await Promise.all(IMAGES.map((u) => cache.add(u).catch(() => {})));
+    await Promise.all(IMAGES.map((u) => cache.add(fresh(u)).catch(() => {})));
     await self.skipWaiting();
   })());
 });
